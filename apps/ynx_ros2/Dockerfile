@@ -56,3 +56,28 @@ CMD ["/usr/sbin/sshd", "-D"]
 COPY scripts/start.sh /usr/local/bin/start
 RUN chmod 0755 /usr/local/bin/start
 CMD ["/usr/local/bin/start"]
+
+# Build and serve YNX Desk from the submodule already copied into /ros2_ws/src.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    nginx python3-venv tini tmux \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN python3 -m venv --system-site-packages /opt/ynx-desk-venv \
+    && /opt/ynx-desk-venv/bin/pip install --no-cache-dir \
+        -r /ros2_ws/src/rgt_desk/rgt_desk_backend/requirements.txt
+
+RUN --mount=type=bind,from=node:24-bookworm-slim,source=/usr/local,target=/opt/ynx-desk-node \
+    export PATH="/opt/ynx-desk-node/bin:$PATH" \
+    && cd /ros2_ws/src/rgt_desk/rgt_desk_frontend \
+    && npm ci --cache /tmp/ynx-desk-npm-cache \
+    && sed -i '/^const dynamicBaseURL = /c\const dynamicBaseURL = "/api";' src/services/api.js \
+    && npm run build \
+    && rm -rf node_modules /tmp/ynx-desk-npm-cache
+
+# Allow the ACU environment to override the controller address used by Start.
+RUN sed -i 's/ip:=RobotControlService/"ip:=${RCS_HOST:-RobotControlService}" "port:=${RCS_PORT:-50300}"/' \
+    /ros2_ws/src/rgt_desk/process_scripts/nex10.sh
+
+COPY scripts/nginx.conf /etc/nginx/nginx.conf
+EXPOSE 80
+ENTRYPOINT ["/usr/bin/tini", "--", "/ros_entrypoint.sh"]

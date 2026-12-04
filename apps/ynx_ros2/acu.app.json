@@ -5,6 +5,6 @@
   "developer": "Carnegie Mellon University, Manufacturing Futures Institute",
   "contact": "shobhit@cmu.edu",
   "container": {
-    "ports": ["41999:22"]
+    "ports": ["41999:22", "50000:80"]
   }
 }

@@ -4,5 +4,10 @@
 !repos/**
 repos/**/.git
 repos/**/.env
+repos/rgt_desk/rgt_desk_backend/.venv/
+repos/rgt_desk/rgt_desk_frontend/node_modules/
+repos/rgt_desk/rgt_desk_frontend/dist/
 !scripts/
 !scripts/start-ynx.sh
+!scripts/start.sh
+!scripts/nginx.conf
