@@ -1,0 +1,6 @@
+/.acu/
+/out/
+/tmp/
+/apps/*/.acu/
+/apps/*/out/
+/apps/*/tmp/

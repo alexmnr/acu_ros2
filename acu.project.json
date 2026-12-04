@@ -1,0 +1,11 @@
+{
+  "name": "acu_ros2",
+  "version": "0.1.0",
+  "description": "ROS 2 applications for the Yaskawa MOTOMAN NEXT ACU",
+  "apps": {
+    "path": "./apps"
+  },
+  "sdk": {
+    "target_version": "1.8.0"
+  }
+}

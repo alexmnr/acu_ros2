@@ -1,0 +1,8 @@
+*
+!Dockerfile
+!repos/
+!repos/**
+repos/**/.git
+repos/**/.env
+!scripts/
+!scripts/start-ynx.sh
