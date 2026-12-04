@@ -1,0 +1,10 @@
+{
+  "name": "scan_n_grind",
+  "version": "0.0.1",
+  "description": "scan_n_grind",
+  "developer": "Carnegie Mellon University, Manufacturing Futures Institute",
+  "contact": "shobhit@cmu.edu",
+  "container": {
+    "ports": ["41998:22"]
+  }
+}
