@@ -1,0 +1,23 @@
+[submodule "repos/ati_netft_ros2"]
+	path = apps/ynx_ros2/repos/ati_netft_ros2
+	url = https://github.com/cmu-mfi/ati_netft_ros2.git
+[submodule "repos/robot_manager_ros2"]
+	path = apps/ynx_ros2/repos/robot_manager_ros2
+	url = https://github.com/cmu-mfi/robot_manager_ros2.git
+[submodule "repos/ynx_ros2"]
+	path = apps/ynx_ros2/repos/ynx_ros2
+	url = https://github.com/cmu-mfi/ynx_ros2.git
+[submodule "apps/scan_n_grind/repos/scan_n_grind"]
+	path = apps/scan_n_grind/repos/scan_n_grind
+	url = https://github.com/cmu-mfi/scan_n_grind.git
+[submodule "apps/scan_n_grind/repos/robot_manager_ros2"]
+	path = apps/scan_n_grind/repos/robot_manager_ros2
+	url = https://github.com/cmu-mfi/robot_manager_ros2.git
+[submodule "apps/ynx_ros2/repos/--force"]
+	path = apps/ynx_ros2/repos/--force
+	url = https://github.com/cmu-mfi/rgt_desk.git
+	branch = ynx_desk
+[submodule "apps/ynx_ros2/repos/rgt_desk"]
+	path = apps/ynx_ros2/repos/rgt_desk
+	url = https://github.com/cmu-mfi/rgt_desk.git
+	branch = ynx_desk

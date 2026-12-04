@@ -1,0 +1,10 @@
+{
+  "name": "ynx_ros2",
+  "version": "0.3.0",
+  "description": "robot manager for the Yaskawa NEX10",
+  "developer": "Carnegie Mellon University, Manufacturing Futures Institute",
+  "contact": "shobhit@cmu.edu",
+  "container": {
+    "ports": ["41999:22"]
+  }
+}
