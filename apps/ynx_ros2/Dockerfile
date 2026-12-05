@@ -1,8 +1,6 @@
 FROM ros:jazzy-ros-base
 
 ARG DEBIAN_FRONTEND=noninteractive
-ENV ROS_DOMAIN_ID=19 \
-    RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
 
 SHELL ["/bin/bash", "-c"]
 WORKDIR /ros2_ws
